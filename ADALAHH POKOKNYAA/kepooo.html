@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADALAHH POKOKNYAAA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            perspective: 2500px;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            background-color: #1a1a1a; /* Fallback color */
+        }
+
+        /* --- ANIMASI ROMANTIS BACKGROUND --- */
+        .float-decor {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            animation: float-swirly linear forwards;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.8)); /* Efek cahaya pink lembut */
+            user-select: none;
+        }
+
+        @keyframes float-swirly {
+            0% { 
+                transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.5); 
+                opacity: 0; 
+            }
+            20% { 
+                opacity: 0.8; 
+            }
+            50% { 
+                transform: translateY(50vh) translateX(50px) rotate(180deg) scale(1.2); 
+            }
+            80% { 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: translateY(-20vh) translateX(-20px) rotate(360deg) scale(0.8); 
+                opacity: 0; 
+            }
+        }
+        /* ---------------------------------- */
+
+        .book-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            filter: drop-shadow(20px 30px 50px rgba(0,0,0,0.5));
+            z-index: 10;
+        }
+        .book-container.opened { transform: translateX(150px); }
+
+        .page {
+            width: 100%; height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .front, .back {
+            width: 100%; height: 100%;
+            position: absolute;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border-radius: 3px 10px 10px 3px;
+        }
+
+        .front { background-color: #f5f0e1; box-shadow: inset 20px 0 40px rgba(0,0,0,0.1); }
+        .back { background-color: #ede0de; transform: rotateY(-180deg); box-shadow: inset -20px 0 40px rgba(0,0,0,0.1); border-right: 1px solid rgba(0,0,0,0.1); }
+
+        .cover-theme {
+            background: linear-gradient(135deg, #2c343b 0%, #1a1a1a 100%) !important;
+            border: 1px solid #444;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 90%; height: 75%;
+            background: #fff;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: breathe 5s ease-in-out infinite;
+        }
+        
+        .photo-frame::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -150%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.02) rotate(1deg); }
+        }
+        @keyframes shine { 0% { left: -150%; } 20% { left: 150%; } 100% { left: 150%; } }
+
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #eee; }
+
+        .emoji-page { position: absolute; font-size: 1.2rem; opacity: 0.8; z-index: 5; }
+        .top-r { top: 15px; right: 15px; }
+        .bot-l { bottom: 15px; left: 15px; }
+
+        .emoji-deco { position: absolute; font-size: 1.2rem; z-index: 10; }
+        .clip { top: -15px; left: 50%; transform: translateX(-50%); font-size: 1.4rem; }
+        .love { bottom: 10px; left: 10px; color: #e74c3c; }
+        .flower { bottom: 10px; right: 10px; color: #c5a059; }
+
+        .lyrics { font-size: 0.85rem; color: #5d4037; font-style: italic; text-align: center; font-weight: bold; line-height: 1.6; padding: 15px; }
+
+        .glass-player {
+            position: fixed; bottom: 30px;
+            width: 280px; padding: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            display: flex; align-items: center; gap: 15px;
+            z-index: 100; border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .play-btn {
+            width: 40px; height: 40px; border-radius: 50%; border: none;
+            background: #fff; cursor: pointer; display: flex; justify-content: center; align-items: center;
+        }
+
+        .page.flipped { transform: rotateY(-180deg); }
+    </style>
+</head>
+<body>
+
+    <div id="float-layer"></div>
+
+    <div class="book-container" id="book">
+        <div class="page" style="z-index: 60;">
+            <div class="front cover-theme">
+                <h1 style="color: #e0ded7; font-size: 1.4rem; text-align: center;">MIFTAHHH ❤️</h1>
+                <p style="color: #888; font-size: 0.6rem; margin-top: 8px;">Tap to Begin🙈🙈</p>
+                <p style="margin-top: 50px; font-size: 0.5rem; color: #666;"></p>
+            </div>
+            <div class="back"><p class="lyrics">"To hold your hand"<br></p></div>
+        </div>
+
+        <div class="page" style="z-index: 59;"><div class="front"><span class="emoji-page top-r">✨❤️</span><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="kepooo1.jpg"><span class="emoji-deco love">💖</span></div></div><div class="back"><span class="emoji-page bot-l">🌹</span><p class="lyrics">"And call you mine"<br></p></div></div>
+        <div class="page" style="z-index: 58;"><div class="front" style="background-color: #e8f0e8;"><span class="emoji-page top-r">❤️🌹</span><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="kepooo.jpg"><span class="emoji-deco flower">🌹💖</span></div></div><div class="back" style="background-color: #fef9e7;"><p class="lyrics">"I"m trying to be the man"<br></p></div></div>
+        <div class="page" style="z-index: 57;"><div class="front" style="background-color: #fcf1f1;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="lucuuu.jpg"><span class="emoji-deco love">❤️</span></div></div><div class="back" style="background-color: #ede0de;"><p class="lyrics">"Till the end of time<br>Oh i'll do anything"</p></div></div>
+        <div class="page" style="z-index: 56;"><div class="front" style="background-color: #e1e6ed;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="cuteee2.jpg"><span class="emoji-deco love">💖</span><span class="emoji-deco sparkle">✨</span></div></div><div class="back"><p class="lyrics">"Anything you ask me to"<br></p></div></div>
+        <div class="page" style="z-index: 55;"><div class="front"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="lucuuu2.jpg"><span class="emoji-deco flower">🌹</span></div></div><div class="back"><p class="lyrics">"I would run through a fire<br>Just to be by your side</p></div></div>
+        <div class="page" style="z-index: 54;"><div class="front" style="background-color: #e8f0e8;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="lucuuu3.jpg"><span class="emoji-deco love">❤️</span></div></div><div class="back"><p class="lyrics">"If your heart's on the line"<br></p></div></div>
+        <div class="page" style="z-index: 53;"><div class="front" style="background-color: #fcf1f1;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="kepooo2.jpg"><span class="emoji-deco flower">🌹</span></div></div><div class="back"><p class="lyrics">"You could take mine"<br></p></div></div>
+        <div class="page" style="z-index: 52;"><div class="front" style="background-color: #e1e6ed;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="lucuuu1.jpg"><span class="emoji-deco love">💖</span></div></div><div class="back"><p class="lyrics">"It's crazy but it's true"<br></p></div></div>
+        <div class="page" style="z-index: 51;"><div class="front" style="background-color: #fef9e7;"><div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="cuteee.jpg"><span class="emoji-deco flower">🌹</span></div></div><div class="back"><p class="lyrAics">"There's nothing i won't do"<br></p></div></div>
+        
+        <div class="page" style="z-index: 50;">
+            <div class="front" style="background-color: #ffeaea;">
+                <div class="photo-frame"><span class="emoji-deco clip">📎</span><img src="cuteee1.jpg"><span class="emoji-deco love">❤️</span></div>
+                <p style="margin-top: 15px; font-weight: bold; color: #a01c1c; font-size: 0.75rem;">❦ Always Yours, ITAHHH 💖🌹</p>
+            </div>
+            <div class="back cover-theme"><p class="lyrics" style="color: #d4af37;">"Anything for you..."</p></div>
+        </div>
+    </div>
+
+    <div class="glass-player">
+        <button class="play-btn" id="playBtn">▶</button>
+        <div style="flex-grow:1; height:4px; background:rgba(255,255,255,0.2); border-radius:2px;">
+            <div id="progress" style="width:0%; height:100%; background:#fff;"></div>
+        </div>
+        <audio id="myAudio" src="music.mp3" loop></audio>
+    </div>
+
+    <script>
+        // Animasi floating icons (ROMANTIS VERSION)
+        const layer = document.getElementById('float-layer');
+        const icons = ['❤️', '💖', '🌹', '✨', '🌸', '🥰', '☁️'];
+        
+        function spawn() {
+            const el = document.createElement('div');
+            el.className = 'float-decor';
+            el.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+            
+            // Random posisi horizontal
+            el.style.left = Math.random() * 100 + 'vw';
+            
+            // Random ukuran (ada yang kecil ada yang besar)
+            const size = Math.random() * 20 + 15;
+            el.style.fontSize = size + 'px';
+            
+            // Random durasi biar gak barengan
+            const duration = Math.random() * 5 + 5;
+            el.style.animationDuration = duration + 's';
+            
+            // Random delay biar munculnya natural
+            el.style.animationDelay = Math.random() * 2 + 's';
+
+            layer.appendChild(el);
+            
+            // Hapus element setelah animasi selesai biar gak berat
+            setTimeout(() => el.remove(), (duration + 2) * 1000);
+        }
+
+        // Munculkan emoji setiap 400ms (lebih rapat biar ramai romantis)
+        setInterval(spawn, 400);
+
+        const pages = document.querySelectorAll('.page');
+        const book = document.getElementById('book');
+        const playBtn = document.getElementById('playBtn');
+        const audio = document.getElementById('myAudio');
+        const progress = document.getElementById('progress');
+
+        pages.forEach((page, index) => {
+            page.onclick = function() {
+                if (index === 0 && !this.classList.contains('flipped')) {
+                    book.classList.add('opened');
+                }
+                
+                if (!this.classList.contains('flipped')) {
+                    this.classList.add('flipped');
+                    setTimeout(() => {
+                        this.style.zIndex = 100 + index;
+                    }, 500);
+                } else {
+                    this.classList.remove('flipped');
+                    setTimeout(() => {
+                        if (index === 0) {
+                            book.classList.remove('opened');
+                        }
+                        this.style.zIndex = 60 - index;
+                    }, 750);
+                }
+            };
+        });
+
+        playBtn.onclick = () => {
+            if (audio.paused) { 
+                audio.play(); 
+                playBtn.innerHTML = "⏸"; 
+            } else { 
+                audio.pause(); 
+                playBtn.innerHTML = "▶"; 
+            }
+        };
+        audio.ontimeupdate = () => { 
+            if(audio.duration) {
+                progress.style.width = (audio.currentTime / audio.duration) * 100 + "%"; 
+            }
+        };
+    </script>
+</body>
+</html>
